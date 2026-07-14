@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      # Floating major tag: `v4` is a moving pointer the action's owner can
+      # repoint at any commit, including malicious code.
+      - uses: actions/checkout@v4
+
+      # Branch reference: whatever `main` happens to point at when CI runs.
+      - uses: actions/setup-node@main
+        with:
+          node-version: '22'
+
+      # Another floating major.
+      - uses: actions/cache@v3
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}
+
+      # Container image referenced by a mutable tag instead of a digest.
+      - uses: docker://alpine:3.21
+        with:
+          args: /bin/true
