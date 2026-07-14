@@ -1,0 +1,12 @@
+{
+  "name": "wrong-config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo service dependencies — pulled from wherever, not from the registry.",
+  "license": "MIT",
+  "dependencies": {
+    "ms": "2.1.3",
+    "is-odd": "github:jonschlinkert/is-odd",
+    "ms-tarball": "https://codeload.github.com/vercel/ms/tar.gz/refs/tags/2.1.3"
+  }
+}

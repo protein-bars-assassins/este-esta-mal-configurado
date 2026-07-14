@@ -1,0 +1,16 @@
+[project]
+name = "wrong-config"
+version = "1.0.0"
+description = "Demo service dependencies — one straight from a git checkout."
+requires-python = ">=3.12"
+dependencies = [
+    "certifi==2025.1.31",
+    "six",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+six = { git = "https://github.com/benjaminp/six", rev = "1.16.0" }
